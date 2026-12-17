@@ -68,6 +68,13 @@ wrangler secret put LLM_API_KEY
 
 Type your key when prompted. It is encrypted and never visible in the repo, the frontend, or the Worker source.
 
+**Prefer the browser?** In the Cloudflare dashboard: Workers & Pages → `syntaxshift-worker` → Settings → Variables → Add variable:
+
+1. Keep **Production** selected.
+2. Name it exactly `LLM_API_KEY`.
+3. Paste your key as the value.
+4. Tick the **Encrypt / Secret** checkbox on the row so it is stored encrypted.
+
 Optional overrides (also secrets, not committed):
 
 ```bash
@@ -90,6 +97,22 @@ const API_ENDPOINT = "https://syntaxshift-worker.<your-subdomain>.workers.dev/re
 ```
 
 Commit and push — GitHub Pages redeploys automatically. The yellow **Demo mode** badge disappears and real AI rewrites are live.
+
+---
+
+## Free-tier options (no card required)
+
+There is no genuinely **unlimited** hosted LLM API — every provider rate-limits free usage to stop abuse. The closest options, all of which work with `worker.js` via `LLM_BASE_URL` / `LLM_MODEL`:
+
+| Provider | Free tier | Wire-up values |
+| --- | --- | --- |
+| **Google Gemini** | Generous free tier, no expiry, no card | `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`<br>`LLM_MODEL=gemini-2.0-flash` (check the current id in AI Studio) |
+| **Groq** | Free tier with per-minute caps | `LLM_BASE_URL=https://api.groq.com/openai/v1`<br>`LLM_MODEL=llama-3.3-70b-versatile` |
+| **OpenRouter** | Select `:free` models, rate-limited | `LLM_BASE_URL=https://openrouter.ai/api/v1`<br>`LLM_MODEL=<model-id>:free` |
+
+The Gemini endpoint above is its OpenAI-compatible `/chat/completions` surface, so no code changes are needed — just add the two variables as secrets.
+
+**Truly unlimited = your own hardware.** A local model (Ollama, LM Studio) is free forever, but a Cloudflare Worker cannot reach `localhost`, so that only works if you self-host the Worker or publicly expose your machine — not recommended for a simple Pages site.
 
 ---
 
