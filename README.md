@@ -68,6 +68,13 @@ wrangler secret put LLM_API_KEY
 
 Type your key when prompted. It is encrypted and never visible in the repo, the frontend, or the Worker source.
 
+**Prefer the browser?** In the Cloudflare dashboard: Workers & Pages → `syntaxshift-worker` → Settings → Variables → Add variable:
+
+1. Keep **Production** selected.
+2. Name it exactly `LLM_API_KEY`.
+3. Paste your key as the value.
+4. Tick the **Encrypt / Secret** checkbox on the row so it is stored encrypted.
+
 Optional overrides (also secrets, not committed):
 
 ```bash
