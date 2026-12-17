@@ -1,0 +1,14 @@
+{
+  "name": "syntaxshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free AI text humanizer & rewriter — static frontend plus an optional Cloudflare Worker backend.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
