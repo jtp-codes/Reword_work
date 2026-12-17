@@ -100,6 +100,22 @@ Commit and push — GitHub Pages redeploys automatically. The yellow **Demo mode
 
 ---
 
+## Free-tier options (no card required)
+
+There is no genuinely **unlimited** hosted LLM API — every provider rate-limits free usage to stop abuse. The closest options, all of which work with `worker.js` via `LLM_BASE_URL` / `LLM_MODEL`:
+
+| Provider | Free tier | Wire-up values |
+| --- | --- | --- |
+| **Google Gemini** | Generous free tier, no expiry, no card | `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`<br>`LLM_MODEL=gemini-2.0-flash` (check the current id in AI Studio) |
+| **Groq** | Free tier with per-minute caps | `LLM_BASE_URL=https://api.groq.com/openai/v1`<br>`LLM_MODEL=llama-3.3-70b-versatile` |
+| **OpenRouter** | Select `:free` models, rate-limited | `LLM_BASE_URL=https://openrouter.ai/api/v1`<br>`LLM_MODEL=<model-id>:free` |
+
+The Gemini endpoint above is its OpenAI-compatible `/chat/completions` surface, so no code changes are needed — just add the two variables as secrets.
+
+**Truly unlimited = your own hardware.** A local model (Ollama, LM Studio) is free forever, but a Cloudflare Worker cannot reach `localhost`, so that only works if you self-host the Worker or publicly expose your machine — not recommended for a simple Pages site.
+
+---
+
 ## API contract
 
 `POST /rewrite`
