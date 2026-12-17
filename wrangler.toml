@@ -1,0 +1,8 @@
+name = "syntaxshift-worker"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Secrets (set with `wrangler secret put`, never committed):
+#   LLM_API_KEY   (required)
+#   LLM_BASE_URL  (optional, default https://api.openai.com/v1)
+#   LLM_MODEL     (optional, default gpt-4o-mini)

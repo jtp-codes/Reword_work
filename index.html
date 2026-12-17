@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyntaxShift // Humanizer — Free AI Text Rewriter</title>
+  <meta name="description" content="SyntaxShift is a free, zero-signup AI text humanizer. Paste or upload up to 2,000 words and get a natural, human-sounding rewrite. No login, no prompt required." />
+  <meta name="theme-color" content="#090d0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090d0b'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' fill='%2310b981' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/avatar.png" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================= Navbar ======================= -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="logo-badge" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-title">SyntaxShift <span class="brand-sub">// Humanizer</span></span>
+      </div>
+      <span class="pill-badge">Free &amp; Open Source</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= Hero ======================= -->
+    <section class="hero">
+      <div class="avatar-wrap" aria-hidden="true">
+        <span class="avatar-fallback">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </span>
+        <img id="avatar" class="avatar" src="assets/avatar.png" alt="" loading="lazy" width="64" height="64" />
+      </div>
+      <div class="hero-text">
+        <h1>Natural Human Rewrite. <span class="accent">Zero Fluff.</span></h1>
+        <p>Paste or upload up to 2,000 words. No sign-up, no prompt required.</p>
+      </div>
+    </section>
+
+    <!-- ======================= Editor grid ======================= -->
+    <section class="editor-grid" aria-label="Text rewriter">
+      <!-- Input card -->
+      <div class="card input-card">
+        <div class="card-header">
+          <label class="card-label" for="input-text">Input Text</label>
+          <div class="card-header-actions">
+            <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown" hidden />
+            <button type="button" id="upload-btn" class="btn-ghost">Upload .txt / .md</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <textarea id="input-text" placeholder="Paste or type your text here — an article, an email, an essay, anything up to 2,000 words." spellcheck="true"></textarea>
+        </div>
+        <div class="card-footer">
+          <span id="word-count" class="mono">0 / 2,000 words</span>
+          <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <!-- Center controls -->
+      <div class="controls">
+        <button type="button" id="humanize-btn" class="btn-primary">
+          <span class="spinner" id="spinner" aria-hidden="true" hidden></span>
+          <span id="humanize-label">Humanize &amp; Rephrase</span>
+        </button>
+
+        <div class="mode-group" role="group" aria-label="Rewrite mode">
+          <span class="mode-title mono">Mode</span>
+          <button type="button" class="mode-btn active" data-mode="natural" aria-pressed="true">Natural Human Flow</button>
+          <button type="button" class="mode-btn" data-mode="academic" aria-pressed="false">Academic Rewrite</button>
+          <button type="button" class="mode-btn" data-mode="concise" aria-pressed="false">Concise &amp; Direct</button>
+        </div>
+
+        <p id="status" class="status mono" role="status" aria-live="polite">Ready.</p>
+
+        <div id="demo-badge" class="demo-badge" hidden>
+          <span class="demo-dot" aria-hidden="true"></span>
+          <span><strong>Demo mode</strong> — local mock output. Deploy your Worker and paste its URL in <code>app.js</code> for live AI rewrites.</span>
+        </div>
+      </div>
+
+      <!-- Output card -->
+      <div class="card output-card">
+        <div class="card-header">
+          <span class="card-label">Humanized Output</span>
+          <div class="card-header-actions">
+            <button type="button" id="copy-btn" class="btn-ghost">Copy to Clipboard</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <textarea id="output-text" readonly placeholder="Your rewritten text will appear here…"></textarea>
+        </div>
+        <div class="card-footer">
+          <span id="output-count" class="mono">0 words</span>
+          <span id="elapsed" class="mono"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= Footer ======================= -->
+  <footer class="footer">
+    <p class="mono">SyntaxShift // Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
